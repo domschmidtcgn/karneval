@@ -30,10 +30,11 @@
      * id:   die Zahl aus dem Vimeo-Link, z. B. https://vimeo.com/123456789 -> "123456789"
      * hash: nur bei nicht gelisteten Videos nötig, z. B. https://vimeo.com/123456789/abcdef1234 -> "abcdef1234"
      * ratio: Seitenverhältnis des Videos, "16/9" (quer) oder "9/16" (hochkant)
+     * date: Datum, das unter dem Titel angezeigt wird (freier Text, z. B. "November 2021")
      */
     const VIDEOS = [
-      { id: "655603049", hash: "", ratio: "9/16", title: "Making-of 1", description: "" },
-      { id: "655653694", hash: "", ratio: "9/16", title: "Making-of 2", description: "" }
+      { id: "655603049", hash: "", ratio: "9/16", title: "Making-of 1", date: "November 2021", description: "" },
+      { id: "655653694", hash: "", ratio: "9/16", title: "Making-of 2", date: "November 2021", description: "" }
     ];
 
     const container = document.getElementById("videos");
@@ -89,13 +90,18 @@
       const h2 = document.createElement("h2");
       h2.textContent = video.title;
       card.append(stage, h2);
+      if (video.date) {
+        const date = document.createElement("p");
+        date.className = "video-date";
+        date.textContent = video.date;
+        card.appendChild(date);
+      }
       if (video.description) {
         const p = document.createElement("p");
         p.textContent = video.description;
         card.appendChild(p);
-      } else {
-        h2.classList.add("last");
       }
+      card.lastElementChild.classList.add("last");
       container.appendChild(card);
     });
 
