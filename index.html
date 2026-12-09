@@ -22,6 +22,8 @@
     <p>&copy; <span id="year"></span> Dominik Schmidt</p>
   </footer>
 
+  <!-- Offizielle Vimeo-Player-API: wird für "Vollbild beim Start" gebraucht -->
+  <script src="https://player.vimeo.com/api/player.js"></script>
   <script>
     /*
      * Hier die beiden Vimeo-Videos eintragen.
@@ -35,6 +37,22 @@
     ];
 
     const container = document.getElementById("videos");
+
+    /*
+     * Beim Starten eines Videos (Wiedergabe ab Anfang) automatisch in den Vollbildmodus wechseln.
+     * Wird ein Video nach dem Verlassen des Vollbilds nur fortgesetzt, bleibt es im normalen Modus.
+     * Ist die Vimeo-API nicht geladen, laufen die Videos ganz normal ohne diese Funktion.
+     */
+    function enableFullscreenOnStart(iframe) {
+      if (!window.Vimeo || !window.Vimeo.Player) return;
+      const player = new Vimeo.Player(iframe);
+      player.on("play", function (data) {
+        if (data && data.seconds > 1) return;
+        player.getFullscreen().then(function (isFullscreen) {
+          if (!isFullscreen) return player.requestFullscreen();
+        }).catch(function () { /* Browser erlaubt Vollbild nicht – Video läuft normal weiter */ });
+      });
+    }
 
     VIDEOS.forEach(function (video) {
       const card = document.createElement("article");
@@ -62,6 +80,7 @@
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
+        enableFullscreenOnStart(iframe);
       } else {
         stage.classList.add("placeholder");
         frame.textContent = "Vimeo-ID in index.html eintragen";
