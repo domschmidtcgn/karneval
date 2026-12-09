@@ -27,10 +27,11 @@
      * Hier die beiden Vimeo-Videos eintragen.
      * id:   die Zahl aus dem Vimeo-Link, z. B. https://vimeo.com/123456789 -> "123456789"
      * hash: nur bei nicht gelisteten Videos nötig, z. B. https://vimeo.com/123456789/abcdef1234 -> "abcdef1234"
+     * ratio: Seitenverhältnis des Videos, "16/9" (quer) oder "9/16" (hochkant)
      */
     const VIDEOS = [
-      { id: "", hash: "", title: "Video 1", description: "Beschreibung zum ersten Video." },
-      { id: "", hash: "", title: "Video 2", description: "Beschreibung zum zweiten Video." }
+      { id: "655603049", hash: "", ratio: "9/16", title: "Making-of 1", description: "" },
+      { id: "", hash: "", ratio: "16/9", title: "Video 2", description: "Beschreibung zum zweiten Video." }
     ];
 
     const container = document.getElementById("videos");
@@ -39,30 +40,43 @@
       const card = document.createElement("article");
       card.className = "video-card";
 
+      const stage = document.createElement("div");
+      stage.className = "video-stage";
+
       const frame = document.createElement("div");
       frame.className = "video-frame";
+      const ratio = video.ratio || "16/9";
+      frame.style.aspectRatio = ratio.replace("/", " / ");
+      const [rw, rh] = ratio.split("/").map(Number);
+      if (rh > rw) frame.classList.add("portrait");
+      stage.appendChild(frame);
 
       if (video.id) {
-        const params = new URLSearchParams({ dnt: "1", title: "0", byline: "0", portrait: "0" });
+        const params = new URLSearchParams({ dnt: "1", title: "0", byline: "0", portrait: "0", autopause: "0" });
         if (video.hash) params.set("h", video.hash);
         const iframe = document.createElement("iframe");
         iframe.src = "https://player.vimeo.com/video/" + encodeURIComponent(video.id) + "?" + params.toString();
         iframe.title = video.title;
         iframe.loading = "lazy";
-        iframe.allow = "autoplay; fullscreen; picture-in-picture";
+        iframe.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
         frame.appendChild(iframe);
       } else {
-        frame.classList.add("placeholder");
+        stage.classList.add("placeholder");
         frame.textContent = "Vimeo-ID in index.html eintragen";
       }
 
       const h2 = document.createElement("h2");
       h2.textContent = video.title;
-      const p = document.createElement("p");
-      p.textContent = video.description;
-
-      card.append(frame, h2, p);
+      card.append(stage, h2);
+      if (video.description) {
+        const p = document.createElement("p");
+        p.textContent = video.description;
+        card.appendChild(p);
+      } else {
+        h2.classList.add("last");
+      }
       container.appendChild(card);
     });
 
