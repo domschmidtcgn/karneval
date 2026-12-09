@@ -1,6 +1,6 @@
 # Dominik Schmidt – Private Webseite
 
-Statische Webseite mit zwei eingebetteten Vimeo-Videos.
+Statische Webseite mit eingebetteten Vimeo-Videos.
 
 ## Videos eintragen
 

@@ -11,7 +11,7 @@
   <header class="hero">
     <p class="eyebrow">Private Webseite</p>
     <h1>Dominik Schmidt</h1>
-    <p class="lead">Willkommen auf meiner privaten Seite. Hier findest du zwei meiner Videos.</p>
+    <p class="lead">Willkommen auf meiner privaten Seite. Hier findest du einige meiner Videos.</p>
   </header>
 
   <main>
@@ -26,7 +26,7 @@
   <script src="https://player.vimeo.com/api/player.js"></script>
   <script>
     /*
-     * Hier die beiden Vimeo-Videos eintragen.
+     * Hier die Vimeo-Videos eintragen (beliebig viele, in der gewünschten Reihenfolge).
      * id:   die Zahl aus dem Vimeo-Link, z. B. https://vimeo.com/123456789 -> "123456789"
      * hash: nur bei nicht gelisteten Videos nötig, z. B. https://vimeo.com/123456789/abcdef1234 -> "abcdef1234"
      * ratio: Seitenverhältnis des Videos, "16/9" (quer) oder "9/16" (hochkant)
@@ -34,7 +34,8 @@
      */
     const VIDEOS = [
       { id: "655603049", hash: "", ratio: "9/16", title: "Making-of 1", date: "November 2021", description: "" },
-      { id: "655653694", hash: "", ratio: "9/16", title: "Making-of 2", date: "November 2021", description: "" }
+      { id: "655653694", hash: "", ratio: "9/16", title: "Making-of 2", date: "November 2021", description: "" },
+      { id: "655597459", hash: "", ratio: "9/16", title: "Making-of 3", date: "November 2021", description: "" }
     ];
 
     const container = document.getElementById("videos");
